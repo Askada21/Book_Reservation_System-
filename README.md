@@ -1,4 +1,4 @@
-# 📚 Book Reservation System
+# Book Reservation System
 
 ![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-005C84?style=for-the-badge&logo=mysql&logoColor=white)
@@ -7,7 +7,7 @@
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![XAMPP](https://img.shields.io/badge/XAMPP-FB7A24?style=for-the-badge&logo=xampp&logoColor=white)
 
-## 📌 Project Overview
+## Project Overview
 
 A web-based Book Reservation System developed as part of my
 second-year Web Development assignment at Technological
@@ -26,7 +26,7 @@ secure and user-friendly web application that demonstrates
 server-side programming, relational databases, authentication
 and web development principles.
 
-## ✨ Features
+## Features
 
 ### User Authentication
 
@@ -66,7 +66,7 @@ and web development principles.
 - Navigation between application pages
 - JavaScript-enhanced user interactions
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Category | Technologies |
 |----------|--------------|
@@ -79,7 +79,7 @@ and web development principles.
 | IDE | Visual Studio Code |
 | AI Development Assistant | ChatGPT |
 
-## 📂 Project Structure
+## Project Structure
 
 ```text
 Book_Reservation_System-/
@@ -110,7 +110,7 @@ Book_Reservation_System-/
 └── README.md
 ```
 
-## 📄 File Description
+## File Description
 
 | File | Description |
 |------|-------------|
@@ -130,7 +130,7 @@ Book_Reservation_System-/
 | `js/` | Contains client-side JavaScript files. |
 | `database/library.sql` | Contains the database schema and sample book data. |
 
-## 🗄️ Database Design
+## Database Design
 
 The application uses a relational MySQL database named
 `library.db`.
@@ -205,7 +205,7 @@ The Users and Reservations tables are initially empty.
 Personal information and password hashes have been excluded
 from the exported database for privacy and security.
 
-## 🔄 How It Works
+## How It Works
 
 1. A new user creates an account through the registration page.
 2. The user logs in using their username and password.
@@ -220,7 +220,7 @@ from the exported database for privacy and security.
 11. When a reservation is cancelled, the book becomes available
     again.
 
-## 🔐 Security Implementation
+## Security Implementation
 
 The application incorporates several security mechanisms
 to protect user information and database operations.
@@ -237,7 +237,7 @@ to protect user information and database operations.
 | Ownership Validation | Prevents users from cancelling another user's reservations. |
 | Primary and Foreign Keys | Maintains database integrity. |
 
-## 🤖 AI-Assisted Development
+## AI-Assisted Development
 
 ChatGPT was used as an AI development assistant to support
 the development and improvement of the application.
@@ -257,7 +257,7 @@ The application uses PHP and MySQL for its core functionality.
 AI was used as a development assistant rather than as an
 external service required to run the application.
 
-## 🚀 Installation and Usage
+## Installation and Usage
 
 Before running the application, install:
 
@@ -356,7 +356,7 @@ http://localhost/Book_Reservation_System/
 Register a new user account and log in to start using
 the application.
 
-## 🧪 Testing
+## Testing
 
 The following test cases can be used to verify the
 application's functionality.
@@ -382,7 +382,7 @@ application's functionality.
 | T17 | Cancel another user's reservation | Request is rejected |
 | T18 | Log out | User session is terminated |
 
-## 📈 Learning Outcomes
+## Learning Outcomes
 
 Through this project, I developed practical skills in:
 
@@ -398,7 +398,7 @@ Through this project, I developed practical skills in:
 - Git and GitHub version control.
 - AI-assisted software development.
 
-## 🔮 Future Improvements
+## Future Improvements
 
 Possible future improvements include:
 
@@ -411,7 +411,7 @@ Possible future improvements include:
 - Book recommendations.
 - Additional accessibility improvements.
 
-## 🎓 Academic Information
+## Academic Information
 
 | Information | Details |
 |-------------|---------|
@@ -423,7 +423,7 @@ Possible future improvements include:
 | Module | Web Development 2 |
 | Project | Book Reservation System |
 
-## 👩‍💻 Author
+##  Author
 
 **Daria Osypova**
 
