@@ -1,11 +1,8 @@
-<!-- registration form -->
-
 <?php
 // this code assumes that the Users table has the nine columns we created earlier
 require_once "db.php";
 
 $error = "";
-$success = "";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
@@ -82,7 +79,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             );
 
             if ($insert->execute()) {
-                $success = "Registration successful!";
+                $insert->close();
+                $stmt->close();
+                header("Location: login.php", true, 303);
+                exit();
             }
             else {
                 $error = "Registration failed. Please try again.";
@@ -108,16 +108,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 <h1>Create an Account</h1>
 
-<!-- you will now see an error or registration success message -->
+<!-- registration validation errors -->
 <?php if ($error != ""): ?>
     <p style="color: red;">
         <?php echo htmlspecialchars($error); ?>
-    </p>
-<?php endif; ?>
-
-<?php if ($success != ""): ?>
-    <p style="color: green;">
-        <?php echo htmlspecialchars($success); ?>
     </p>
 <?php endif; ?>
 
