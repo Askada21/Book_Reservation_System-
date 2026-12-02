@@ -2,6 +2,7 @@
 
 require_once __DIR__ . "/auth.php";
 require_once __DIR__ . "/db.php";
+require_once __DIR__ . "/category_icons.php";
 
 // Generate a security token
 if (!isset($_SESSION["csrf_token"])) {
@@ -127,7 +128,7 @@ function catalogueUrl($parameters) {
                     $categoryUrl = catalogueUrl(["title" => $title, "author" => $author, "category" => $category["CategoryID"]]);
                 ?>
                 <a class="category-tile<?php echo $selected ? ' is-selected' : ''; ?>" href="<?php echo catalogueEscape($categoryUrl); ?>" <?php echo $selected ? 'aria-current="true"' : ''; ?>>
-                    <span class="category-books" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="category-symbol"><?php echo categoryIcon($category["CategoryDescription"]); ?></span>
                     <span><?php echo catalogueEscape($category["CategoryDescription"]); ?></span>
                 </a>
                 <?php endforeach; ?>

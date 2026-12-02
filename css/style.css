@@ -144,10 +144,9 @@
 .category-tile { flex: 0 0 132px; border-bottom: 1px solid #c9c4b8; padding: 18px 14px 14px; background: #e8e3d8; font: 400 14px/1.5 Arial, Helvetica, sans-serif; }
 .category-tile:hover, .category-tile.is-selected { border-bottom-color: var(--red); background: #e2dccf; }
 .category-tile.is-selected { box-shadow: inset 0 -2px var(--red); }
-.category-books { display: flex; align-items: flex-end; justify-content: center; gap: 7px; height: 95px; margin-bottom: 20px; }
-.category-books i { display: block; height: 85px; width: 23px; background: var(--red); border-top: 6px double var(--paper); border-bottom: 6px double var(--paper); }
-.category-books i:nth-child(2) { height: 95px; background: var(--ink); }
-.category-books i:nth-child(3) { height: 75px; }
+.category-symbol { display: grid; place-items: center; height: 95px; margin-bottom: 20px; color: var(--red); }
+.category-icon { width: 70px; height: 70px; }
+.category-tile:nth-child(even) .category-symbol { color: var(--ink); }
 .catalogue-filters { border-top: 1px solid #c9c4b8; border-bottom: 1px solid #c9c4b8; padding: 24px 0 30px; scroll-margin-top: 24px; }
 .filters-heading, .results-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; }
 .filters-heading h2 { font: 400 18px/1.5 Georgia, serif; margin: 0; }
@@ -205,10 +204,8 @@
     .catalogue-heading { margin-bottom: 25px; }
     .catalogue-heading h1 { font-size: 48px; }
     .category-tile { flex-basis: 125px; }
-    .category-books { height: 75px; }
-    .category-books i { height: 65px; }
-    .category-books i:nth-child(2) { height: 75px; }
-    .category-books i:nth-child(3) { height: 55px; }
+    .category-symbol { height: 75px; }
+    .category-icon { width: 60px; height: 60px; }
     .filter-form { grid-template-columns: 1fr 1fr; gap: 18px 12px; }
     .book-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 18px; }
     .book-art { padding: 20px 14px; }
@@ -224,4 +221,42 @@
     .cover-title { font-size: 26px; }
     .cover-author, .cover-category { font-size: 12px; }
     .results-heading h2 { font-size: 26px; }
+}
+
+/* Personal shelf: clear reservation dates, book details and cancellation. */
+.reservations-intro { display: flex; justify-content: space-between; align-items: center; gap: 30px; padding: 25px 0 40px; }
+.reservations-intro .catalogue-button { flex-shrink: 0; }
+.reservations-summary { display: flex; justify-content: space-between; gap: 20px; border-block: 1px solid #c9c4b8; padding: 18px 0; font: 400 14px/1.5 Arial, sans-serif; }
+.reservations-summary p { margin: 0; }
+.reservations-summary strong { font-weight: 600; }
+.reservations-empty { text-align: center; padding: 48px 20px 60px; }
+.empty-shelf-icon { width: 140px; height: 110px; stroke: var(--red); stroke-width: 2; margin-bottom: 22px; }
+.reservations-empty h2 { font-size: clamp(32px, 4vw, 48px); font-weight: 400; letter-spacing: -.025em; margin: 0 0 18px; }
+.reservations-empty > p:not(.eyebrow) { font: 400 16px/1.8 Arial, sans-serif; margin: 0 0 28px; }
+.reservations-empty .eyebrow { margin-bottom: 14px; }
+.reservation-row { display: grid; grid-template-columns: 120px minmax(0, 1fr) auto; gap: 32px; align-items: center; padding: 30px 0; border-bottom: 1px solid #c9c4b8; }
+.reservation-cover { background: var(--red); color: var(--cream); min-height: 174px; padding: 16px 10px; text-align: center; display: flex; flex-direction: column; justify-content: space-between; gap: 15px; border-left: 4px solid #a93c35; }
+.reservation-cover > span:not(.reservation-cover-title) { font: 400 10px/1.5 Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+.reservation-cover-title { font-size: 16px; line-height: 1.2; text-transform: uppercase; overflow-wrap: anywhere; }
+.reservation-row:nth-child(even) .reservation-cover { background: var(--ink); border-color: #252621; }
+.reservation-information h2 { font-size: 30px; font-weight: 400; margin: 0 0 12px; line-height: 1.2; }
+.reservation-metadata { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 12px 0 0; font: 400 14px/1.6 Arial, sans-serif; }
+.reservation-metadata div { display: flex; gap: 6px; }
+.reservation-metadata dt { color: #626257; }
+.reservation-metadata dd { margin: 0; overflow-wrap: anywhere; }
+.reservation-actions { text-align: right; }
+.reservation-date { font: 400 14px/1.6 Arial, sans-serif; margin: 0 0 18px; }
+.reservation-date time { display: block; font-size: 16px; }
+.cancel-button { background: transparent; color: #a9362e !important; }
+.cancel-button:hover { color: var(--cream) !important; }
+@media (max-width: 750px) {
+    .reservations-intro { align-items: flex-start; flex-direction: column; padding-top: 0; }
+    .reservations-summary { flex-wrap: wrap; gap: 10px; }
+    .reservation-row { grid-template-columns: 110px minmax(0, 1fr); gap: 20px; align-items: start; }
+    .reservation-cover { min-height: 140px; padding: 12px 8px; }
+    .reservation-cover-title { font-size: 14px; }
+    .reservation-information h2 { font-size: 24px; }
+    .reservation-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; text-align: left; }
+    .reservation-date { margin: 0; }
+    .reservations-empty { padding-inline: 0; }
 }
