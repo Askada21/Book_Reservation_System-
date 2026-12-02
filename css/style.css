@@ -43,6 +43,9 @@
 }
 .nav-group a { white-space: nowrap; padding: 10px 0; }
 .nav-group a:hover { color: var(--red); }
+@media (min-width: 1051px) {
+    .nav-left { padding-right: clamp(16px, 2vw, 36px); }
+}
 .library-main {
     flex: 1;
     display: flex;
@@ -259,4 +262,65 @@
     .reservation-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; text-align: left; }
     .reservation-date { margin: 0; }
     .reservations-empty { padding-inline: 0; }
+}
+
+/* Account pages retain the library wordmark, paper palette and editorial type. */
+.account-main { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); gap: clamp(40px, 8vw, 130px); width: min(1200px, 100%); margin: 0 auto; padding: 20px 5% 80px; flex: 1; align-items: start; }
+.account-intro { padding-top: 16px; }
+.account-intro h2 { font-size: clamp(48px, 6vw, 86px); font-weight: 400; letter-spacing: -.05em; line-height: 1.05; margin: 24px 0; }
+.account-intro h2 span { color: var(--red); }
+.account-intro > p:not(.eyebrow) { font-size: 18px; line-height: 1.7; }
+.account-books { display: flex; align-items: flex-end; gap: 18px; margin-top: 45px; border-bottom: 8px solid var(--ink); width: min(330px, 100%); padding-inline: 8px; }
+.account-books span { writing-mode: vertical-rl; transform: rotate(180deg); background: var(--red); color: var(--cream); height: 190px; width: 65px; padding: 20px 23px; font: 400 14px/1.5 Arial, sans-serif; letter-spacing: .16em; }
+.account-books span:nth-child(2) { height: 230px; background: var(--ink); }
+.account-books span:nth-child(3) { height: 175px; }
+.account-panel { min-width: 0; padding-top: 16px; }
+.account-panel .catalogue-heading h1 { font-size: clamp(38px, 4vw, 56px); letter-spacing: -.035em; }
+.account-form { margin-top: 32px; }
+.account-form > .filter-field { margin-bottom: 24px; }
+.account-form fieldset { margin: 0 0 28px; padding: 22px 0 0; border: 0; border-top: 1px solid #c9c4b8; min-width: 0; }
+.account-form legend { font-size: 20px; padding: 0 15px 0 0; }
+.account-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 18px; }
+.account-fields .filter-field:first-child:last-child { grid-column: 1 / -1; }
+.account-form fieldset:first-of-type .filter-field:first-child { grid-column: 1 / -1; }
+.field-hint { font: 400 13px/1.6 Arial, sans-serif; color: #626257; margin: 8px 0 0; }
+.required-note { margin: 0 0 28px; }
+.filter-field label span { font-size: 12px; color: #626257; }
+.account-submit { width: 100%; }
+.account-switch { font: 400 15px/1.7 Arial, sans-serif; padding-top: 22px; border-top: 1px solid #c9c4b8; margin-top: 28px; }
+.account-switch a { color: #a9362e; text-decoration: underline; text-underline-offset: 4px; }
+.account-error { margin-top: 24px; padding: 16px; border-left: 3px solid var(--red); background: #c7473e0c; color: #952e27; font: 400 16px/1.5 Arial, sans-serif; }
+@media (max-width: 800px) {
+    .account-main { gap: 35px; grid-template-columns: minmax(0, .7fr) minmax(0, 1fr); }
+    .account-fields { grid-template-columns: 1fr; }
+    .account-intro h2 { font-size: 48px; }
+    .account-books { gap: 10px; }
+    .account-books span { width: 48px; padding-inline: 15px; }
+}
+@media (max-width: 600px) {
+    .account-main { grid-template-columns: 1fr; padding-top: 0; }
+    .account-intro { display: none; }
+    .account-panel { padding-top: 0; }
+    .account-panel .catalogue-heading h1 { font-size: 44px; }
+}
+
+/* Form help stays alongside the field it describes. */
+.account-page .library-header { min-height: auto; padding-top: 40px; padding-bottom: 40px; }
+.password-control { position: relative; }
+.password-control input { padding-right: 76px; }
+.password-toggle { position: absolute; right: 3px; top: 2px; min-width: 64px; min-height: 44px; padding: 8px; border: 0; background: transparent; color: var(--ink); font: 400 14px/1.5 Arial, sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.password-toggle:focus-visible { outline: 2px solid var(--ink); outline-offset: -3px; }
+.password-toggle:hover { color: #a9362e; }
+.account-form input[aria-invalid="true"] { border: 2px solid #a9362e; }
+.field-error { color: #a12e26; font: 400 14px/1.5 Arial, sans-serif; margin: 8px 0 0; }
+.account-error p { margin: 0; }
+.account-error ul { margin: 12px 0 0; padding-left: 20px; }
+.account-error li + li { margin-top: 6px; }
+.account-error a { text-decoration: underline; text-underline-offset: 3px; }
+.account-notice { border-left: 3px solid var(--ink); padding: 16px; background: #34352f08; font: 400 16px/1.6 Arial, sans-serif; margin: 24px 0; }
+.account-form .field-hint:empty { display: none; }
+.account-page .field-hint { font-size: 14px; }
+@media (max-width: 600px) {
+    .account-page .library-header { padding-top: 24px; padding-bottom: 24px; gap: 16px; }
+    .account-panel .catalogue-heading h1 { font-size: 38px; }
 }

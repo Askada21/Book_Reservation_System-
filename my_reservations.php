@@ -52,11 +52,11 @@ function reservationEscape($value) {
     <header class="library-header">
         <nav class="nav-group nav-left" aria-label="Library">
             <a href="search.php">Books</a>
-            <a href="my_reservations.php" aria-current="page">My reservations</a>
+            <a href="search.php#book-filters">Search</a>
         </nav>
         <div class="wordmark"><a href="index.php" aria-label="The Library home">LIBRARY</a></div>
-        <nav class="nav-group nav-right" aria-label="Account and search">
-            <a href="search.php#book-filters">Search</a>
+        <nav class="nav-group nav-right" aria-label="Account">
+            <a href="my_reservations.php" aria-current="page">My reservations</a>
             <a href="logout.php">Logout</a>
         </nav>
     </header>
