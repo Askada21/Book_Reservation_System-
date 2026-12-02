@@ -120,7 +120,7 @@ function catalogueUrl($parameters) {
             <div class="catalogue-heading">
                 <p class="eyebrow">The collection</p>
                 <h1 id="catalogue-heading">Search books<span>.</span></h1>
-                <p>A familiar favourite. A new perspective.<br>Find your next chapter here.</p>
+                <p>Find your next chapter here.</p>
             </div>
             <nav class="category-strip" aria-label="Browse by category" tabindex="0">
                 <?php foreach ($categories as $category):
