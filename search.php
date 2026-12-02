@@ -104,6 +104,7 @@ function catalogueUrl($parameters) {
 </head>
 <body class="library-home catalogue-page">
     <header class="library-header">
+        <?php require __DIR__ . '/partials/language-selector.php'; ?>
         <nav class="nav-group nav-left" aria-label="Library">
             <a href="search.php" aria-current="page">Books</a>
             <a href="#book-filters">Search</a>

@@ -109,6 +109,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 </head>
 <body class="library-home catalogue-page account-page">
     <header class="library-header">
+        <?php require __DIR__ . '/partials/language-selector.php'; ?>
         <nav class="nav-group nav-left" aria-label="Library">
             <a href="search.php">Books</a>
             <a href="search.php#book-filters">Search</a>

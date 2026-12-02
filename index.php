@@ -44,6 +44,7 @@ function renderSpines($books) {
 </head>
 <body class="library-home home-page">
     <header class="library-header">
+        <?php require __DIR__ . '/partials/language-selector.php'; ?>
         <nav class="nav-group nav-left" aria-label="Library">
             <a href="search.php">Books</a>
             <a href="#home-title">Search</a>

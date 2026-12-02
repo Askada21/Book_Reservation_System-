@@ -353,9 +353,59 @@
 .home-search > a {
     display: inline-block;
     margin-top: 8px;
-    font: 1rem/1.5 Arial, sans-serif;
+    font: 0.875rem/1.5 Arial, sans-serif;
     text-decoration: underline;
     text-underline-offset: 3px;
 }
 .home-search-controls input { height: 44px; }
 .home-search-controls button { min-height: 44px; padding: 8px 14px; }
+
+.library-header { position: relative; }
+.language-picker {
+    position: relative;
+    width: 8.5rem;
+    color: var(--ink, #34352f);
+}
+.library-header > .language-picker {
+    position: absolute;
+    top: 4px;
+    right: clamp(8px, 1vw, 16px);
+}
+body > .language-picker { float: right; margin-inline-start: 1rem; }
+.language-picker select {
+    box-sizing: border-box;
+    appearance: none;
+    width: 100%;
+    padding: .35rem 1.8rem .35rem 2rem;
+    border: 1px solid var(--red, #c7473e);
+    border-radius: .55rem;
+    background: var(--cream, #f7efdb);
+    color: inherit;
+    font: 400 1rem/1.35 Arial, sans-serif;
+    cursor: pointer;
+}
+.language-picker svg {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+.language-globe { left: .55rem; width: 1.1rem; color: var(--red, #c7473e); }
+.language-chevron { right: .6rem; width: .85rem; }
+.language-picker select:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+@media (max-width: 700px) {
+    .library-header > .language-picker {
+        position: relative;
+        inset: auto;
+        grid-area: 1 / 2;
+        justify-self: end;
+        margin-right: -12px;
+        width: 7rem;
+    }
+    .library-header .wordmark {
+        grid-area: 1 / 1;
+        font-size: clamp(36px, 8vw, 56px);
+        text-align: left;
+    }
+}
