@@ -42,11 +42,11 @@ function renderSpines($books) {
     <title>The Library · Home</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="library-home">
+<body class="library-home home-page">
     <header class="library-header">
         <nav class="nav-group nav-left" aria-label="Library">
             <a href="search.php">Books</a>
-            <a href="search.php">Search</a>
+            <a href="#home-title">Search</a>
         </nav>
         <h1 class="wordmark"><a href="index.php" aria-label="The Library home">LIBRARY</a></h1>
         <nav class="nav-group nav-right" aria-label="Account">
@@ -56,6 +56,14 @@ function renderSpines($books) {
     </header>
 
     <main class="library-main">
+        <form class="home-search" action="search.php" method="get" role="search">
+            <label for="home-title">Find a book</label>
+            <div class="home-search-controls filter-field">
+                <input type="search" id="home-title" name="title" placeholder="Enter a book title">
+                <button class="catalogue-button" type="submit">Search books</button>
+            </div>
+            <a href="search.php#book-filters">Search by author or category</a>
+        </form>
         <?php if ($featured): ?>
         <section class="bookshelf" aria-label="Discover books. Select a spine or cover to find a book.">
             <div class="spine-group"><?php renderSpines($leftBooks); ?></div>

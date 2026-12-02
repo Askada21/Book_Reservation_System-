@@ -44,7 +44,12 @@
 .nav-group a { white-space: nowrap; padding: 10px 0; }
 .nav-group a:hover { color: var(--red); }
 @media (min-width: 1051px) {
-    .nav-left { padding-right: clamp(16px, 2vw, 36px); }
+    .library-header { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+    .nav-left { padding-right: clamp(24px, 3vw, 48px); }
+    .nav-right { padding-left: clamp(24px, 3vw, 48px); }
+}
+@media (min-width: 1051px) and (max-width: 1200px) {
+    .nav-group { font-size: 12px; letter-spacing: .09em; gap: 18px; }
 }
 .library-main {
     flex: 1;
@@ -324,3 +329,33 @@
     .account-page .library-header { padding-top: 24px; padding-bottom: 24px; gap: 16px; }
     .account-panel .catalogue-heading h1 { font-size: 38px; }
 }
+
+.home-page .library-header {
+    min-height: auto;
+    padding-bottom: 14px;
+}
+.home-page .library-main { padding-top: 4px; }
+
+.home-search {
+    width: min(100% - 32px, 460px);
+    margin: 0 auto 24px;
+}
+.home-search label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 21px;
+}
+.home-search-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+}
+.home-search > a {
+    display: inline-block;
+    margin-top: 8px;
+    font: 14px/1.5 Arial, sans-serif;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.home-search-controls input { height: 44px; }
+.home-search-controls button { min-height: 44px; padding: 8px 14px; }
