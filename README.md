@@ -26,7 +26,7 @@ secure and user-friendly web application that demonstrates
 server-side programming, relational databases, authentication
 and web development principles.
 
-![Library home page with a book search and interactive bookshelf](docs/screenshots/home.png)
+![Library home page with a book search and interactive bookshelf](screenshots/home.png)
 
 ## Features
 
@@ -41,12 +41,12 @@ and web development principles.
 - Logout functionality
 - Protection of restricted pages
 
-![Login page with labelled fields and account registration link](docs/screenshots/login.png)
+![Login page with labelled fields and account registration link](screenshots/login.png)
 
 <details>
 <summary>View the registration form</summary>
 
-![Registration page with account, personal and contact fields](docs/screenshots/registration.png)
+![Registration page with account, personal and contact fields](screenshots/registration.png)
 
 </details>
 
@@ -60,7 +60,7 @@ and web development principles.
 - Display book availability
 - Pagination with a maximum of five results per page
 
-![Book catalogue with category icons, search filters, availability and pagination](docs/screenshots/search.png)
+![Book catalogue with category icons, search filters, availability and pagination](screenshots/search.png)
 
 ### Book Reservations
 
@@ -71,7 +71,7 @@ and web development principles.
 - Cancel existing reservations
 - Update book availability after reservation or cancellation
 
-![Personal reservations with book details, reservation date and cancellation action](docs/screenshots/reservations.png)
+![Personal reservations with book details, reservation date and cancellation action](screenshots/reservations.png)
 
 ### User Interface
 
@@ -111,6 +111,9 @@ Book_Reservation_System-/
 ├── database/
 │   └── library.sql
 │
+├── screenshots/
+│   └── Website screenshots used in this README
+│
 ├── auth.php
 ├── cancel_reservation.php
 ├── category_icons.php
@@ -141,6 +144,7 @@ Book_Reservation_System-/
 | `cancel_reservation.php` | Processes reservation cancellations. |
 | `category_icons.php` | Provides icons associated with book categories. |
 | `partials/` | Contains reusable website layout components. |
+| `screenshots/` | Contains website screenshots displayed in this README. |
 | `css/` | Contains website styling files. |
 | `js/` | Contains client-side JavaScript files. |
 | `database/library.sql` | Contains the database schema and sample book data. |
