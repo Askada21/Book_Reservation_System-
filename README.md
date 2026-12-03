@@ -411,4 +411,5 @@ Possible future improvements include:
 - Advanced search and sorting options.
 - Book recommendations.
 - Additional accessibility improvements.
+- Support for additional languages through the language selector.
 
