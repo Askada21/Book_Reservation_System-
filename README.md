@@ -26,6 +26,8 @@ secure and user-friendly web application that demonstrates
 server-side programming, relational databases, authentication
 and web development principles.
 
+![Library home page with a book search and interactive bookshelf](docs/screenshots/home.png)
+
 ## Features
 
 ### User Authentication
@@ -39,6 +41,15 @@ and web development principles.
 - Logout functionality
 - Protection of restricted pages
 
+![Login page with labelled fields and account registration link](docs/screenshots/login.png)
+
+<details>
+<summary>View the registration form</summary>
+
+![Registration page with account, personal and contact fields](docs/screenshots/registration.png)
+
+</details>
+
 ### Book Search
 
 - Search by book title
@@ -49,6 +60,8 @@ and web development principles.
 - Display book availability
 - Pagination with a maximum of five results per page
 
+![Book catalogue with category icons, search filters, availability and pagination](docs/screenshots/search.png)
+
 ### Book Reservations
 
 - Reserve available books
@@ -57,6 +70,8 @@ and web development principles.
 - View personal reservations
 - Cancel existing reservations
 - Update book availability after reservation or cancellation
+
+![Personal reservations with book details, reservation date and cancellation action](docs/screenshots/reservations.png)
 
 ### User Interface
 
