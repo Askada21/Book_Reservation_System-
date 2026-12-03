@@ -111,6 +111,9 @@ Book_Reservation_System-/
 ├── database/
 │   └── library.sql
 │
+├── documentation/
+│   └── Book_Reservation_Assignment_Template_Completed.docx
+│
 ├── screenshots/
 │   └── Website screenshots used in this README
 │
@@ -144,6 +147,7 @@ Book_Reservation_System-/
 | `cancel_reservation.php` | Processes reservation cancellations. |
 | `category_icons.php` | Provides icons associated with book categories. |
 | `partials/` | Contains reusable website layout components. |
+| `documentation/` | Contains the assignment documentation in Word format. |
 | `screenshots/` | Contains website screenshots displayed in this README. |
 | `css/` | Contains website styling files. |
 | `js/` | Contains client-side JavaScript files. |
