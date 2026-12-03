@@ -381,29 +381,7 @@ the application.
 
 ## Testing
 
-The following test cases can be used to verify the
-application's functionality.
-
-| ID | Test Case | Expected Result |
-|----|-----------|-----------------|
-| T01 | Register with valid details | Account is created successfully |
-| T02 | Register with an existing username | Registration is rejected |
-| T03 | Enter an invalid mobile number | Validation error is displayed |
-| T04 | Enter mismatched passwords | Registration is rejected |
-| T05 | Log in with valid credentials | User is authenticated |
-| T06 | Log in with invalid credentials | Error message is displayed |
-| T07 | Search by partial book title | Matching books are displayed |
-| T08 | Search by author | Matching books are displayed |
-| T09 | Filter by category | Relevant books are displayed |
-| T10 | Navigate between search pages | Correct results are displayed |
-| T11 | Reserve an available book | Reservation is created |
-| T12 | Reserve an unavailable book | Reservation is prevented |
-| T13 | View personal reservations | User's reservations are displayed |
-| T14 | Cancel a reservation | Reservation is removed |
-| T15 | Search for a cancelled book | Book is available again |
-| T16 | Access a protected page while logged out | Access is denied |
-| T17 | Cancel another user's reservation | Request is rejected |
-| T18 | Log out | User session is terminated |
+Testing confirmed that users could register, log in, search for a title, reserve an available book, view their reservations and cancel them. Invalid login details displayed an error, and reserved books appeared as unavailable. All 12 PHP files passed syntax checks. 
 
 ## Learning Outcomes
 
@@ -434,26 +412,3 @@ Possible future improvements include:
 - Book recommendations.
 - Additional accessibility improvements.
 
-## Academic Information
-
-| Information | Details |
-|-------------|---------|
-| University | Technological University Dublin |
-| Programme | BSc (Hons) Data Science and Artificial Intelligence |
-| Programme Code | TU850 |
-| Academic Year | 2026/2027 |
-| Year of Study | Year 2 |
-| Module | Web Development 2 |
-| Project | Book Reservation System |
-
-##  Author
-
-**Daria Osypova**
-
-Data Science and Artificial Intelligence student at TU Dublin.
-
-GitHub: [Askada21](https://github.com/Askada21)
-
----
-
-Developed as an individual university Web Development project.

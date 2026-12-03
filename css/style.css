@@ -43,6 +43,10 @@
 }
 .nav-group a { white-space: nowrap; padding: 10px 0; }
 .nav-group a:hover { color: var(--red); }
+@media (min-width: 701px) {
+    .library-header > .wordmark,
+    .library-header > .nav-group { transform: translateY(-8px); }
+}
 @media (min-width: 1051px) {
     .library-header { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
     .nav-left { padding-right: clamp(24px, 3vw, 48px); }
