@@ -1,19 +1,25 @@
 <?php
 
+// Start a session to remember the reader after login.
 session_start();
 require_once "db.php";
 
+// Keep any login error here so it can be shown above the form.
 $error = "";
 
+// Check the details only when the login form is submitted.
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
+    // Read the submitted username and password.
     $username = trim($_POST["username"] ?? "");
     $password = $_POST["password"] ?? "";
 
+    // Both fields must be filled in.
     if ($username == "" || $password == "") {
         $error = "Please enter username and password.";
     }
     else {
+        // Find the saved password hash for this username.
         $stmt = $conn->prepare(
             "select Password from Users where Username = ?"
         );
@@ -22,11 +28,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $stmt->execute();
         $stmt->bind_result($hashed_password);
 
+        // Compare the entered password with the saved hash.
         if ($stmt->fetch() && password_verify($password, $hashed_password)) {
+            // Give the login a fresh session ID and save the username.
             session_regenerate_id(true);
             $_SESSION["username"] = $username;
 
             $stmt->close();
+            // Open the home page after successful login.
             header("Location: index.php");
             exit();
         }

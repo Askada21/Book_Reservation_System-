@@ -1,6 +1,7 @@
 <?php
-// Decorative inline icons; category names remain the accessible link labels.
+// Return a small category illustration; the visible name labels the link.
 function categoryIcon($category) {
+    // Match each category name to an SVG drawing.
     $icons = [
         'biography' => '<circle cx="32" cy="21" r="9"/><path d="M15 54v-5c0-10 7-16 17-16s17 6 17 16v5M22 54h20"/>',
         'business' => '<rect x="9" y="23" width="46" height="31" rx="3"/><path d="M23 23v-9h18v9M9 34c14 8 32 8 46 0M28 34h8v9h-8z"/>',
@@ -11,6 +12,8 @@ function categoryIcon($category) {
         'technology' => '<rect x="9" y="10" width="46" height="34" rx="3"/><path d="M24 55h16M32 44v11M25 21l-7 6 7 6M39 21l7 6-7 6M35 19l-6 16"/>',
         'travel' => '<circle cx="32" cy="32" r="24"/><ellipse cx="32" cy="32" rx="11" ry="24"/><path d="M8 32h48M13 18h38M13 46h38"/>'
     ];
+    // Ignore capital letters and use the fiction icon for unknown names.
     $drawing = $icons[strtolower(trim($category))] ?? $icons['fiction'];
+    // Hide the decorative icon from screen readers to avoid repeated labels.
     return '<svg class="category-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $drawing . '</svg>';
 }

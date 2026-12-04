@@ -1,16 +1,17 @@
 
 <?php
 
+// Only logged-in readers can reserve books.
 require_once __DIR__ . "/auth.php";
 require_once __DIR__ . "/db.php";
 
-// Check request method
+// Accept reservations submitted through a POST form.
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     header("Location: search.php");
     exit();
 }
 
-// Validate security token
+// Check that the submitted token matches this reader’s session.
 if (
     !isset($_POST["csrf_token"], $_SESSION["csrf_token"]) ||
     !is_string($_POST["csrf_token"]) ||
@@ -19,7 +20,7 @@ if (
     exit("Invalid security token.");
 }
 
-// Retrieve reservation details
+// Read the book ISBN and use the logged-in username.
 $isbn = $_POST["isbn"] ?? "";
 $username = $_SESSION["username"];
 
@@ -27,15 +28,17 @@ if (!is_string($isbn) || trim($isbn) === "") {
     exit("Invalid book ISBN.");
 }
 
-// Enable database exceptions
+// Make database errors throw exceptions so they can be handled below.
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
-// Start database transaction
+// Save the reservation and book status together, or undo both.
 $conn->begin_transaction();
+
+$success = false;
 
 try {
 
-    // Check if the book is available
+    // Lock this book while checking it, so two requests cannot reserve it together.
     $sql = "select Reserved from Books
             where ISBN = ?
             for update";
@@ -56,7 +59,7 @@ try {
         throw new RuntimeException("This book is already reserved.", 1002);
     }
 
-    // Insert a new reservation
+    // Save who reserved the book and today’s date.
     $sql = "insert into Reservations
             (ISBN, Username, ReservedDate)
             values (?, ?, curdate())";
@@ -66,7 +69,7 @@ try {
     $stmt->execute();
     $stmt->close();
 
-    // Update the book status
+    // Mark the book as reserved so it becomes unavailable to other readers.
     $sql = "update Books
             set Reserved = 'Y'
             where ISBN = ?";
@@ -76,14 +79,15 @@ try {
     $stmt->execute();
     $stmt->close();
 
-    // Save database changes
+    // Commit both changes after all database steps succeed.
     $conn->commit();
+    $success = true;
 
     $message = "Book reserved successfully!";
 
 } catch (Exception $e) {
 
-    // Undo database changes if an error occurs
+    // Roll back both changes if a step fails.
     $conn->rollback();
 
     if (in_array($e->getCode(), [1001, 1002], true)) {
@@ -104,19 +108,40 @@ try {
     <meta charset="UTF-8">
     <title>Book Reservation</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=<?php echo filemtime(__DIR__ . '/css/style.css'); ?>">
 </head>
 
-<body>
-    <?php require __DIR__ . '/partials/language-selector.php'; ?>
+<body class="library-home catalogue-page result-page">
+    <header class="library-header">
+        <?php require __DIR__ . '/partials/language-selector.php'; ?>
+        <nav class="nav-group nav-left" aria-label="Library">
+            <a href="search.php">Books</a>
+            <a href="search.php#book-filters">Search</a>
+        </nav>
+        <div class="wordmark"><a href="index.php" aria-label="The Library home">LIBRARY</a></div>
+        <nav class="nav-group nav-right" aria-label="Account">
+            <a href="my_reservations.php">My reservations</a>
+            <a href="logout.php">Logout</a>
+        </nav>
+    </header>
 
-    <h1>Book Reservation</h1>
+    <main class="catalogue-main result-main">
+        <section class="result-panel catalogue-heading" aria-labelledby="result-heading">
+            <p class="eyebrow">Your library reservation</p>
+            <h1 id="result-heading"><?php echo $success ? 'Book reserved' : 'Unable to reserve'; ?><span>.</span></h1>
+            <p class="result-message" role="<?php echo $success ? 'status' : 'alert'; ?>"><?php echo htmlspecialchars($message, ENT_QUOTES, 'UTF-8'); ?></p>
+            <div class="result-actions">
+                <a class="catalogue-button" href="my_reservations.php">My reservations</a>
+                <a class="result-secondary" href="search.php">Back to search</a>
+            </div>
+        </section>
+    </main>
 
-    <p><?php echo htmlspecialchars($message); ?></p>
-
-    <a href="search.php">Back to Search</a>
-    <a href="my_reservations.php">My Reservations</a>
-
+    <footer class="library-footer">
+        <p>Welcome, <?php echo htmlspecialchars($username, ENT_QUOTES, 'UTF-8'); ?>.</p>
+        <p>A new chapter awaits.</p>
+        <a href="search.php">Explore the catalogue</a>
+    </footer>
 </body>
 
 </html>

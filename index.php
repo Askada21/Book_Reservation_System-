@@ -1,11 +1,15 @@
 <?php
+// Require a logged-in reader and load the database connection.
 require_once "auth.php";
 require_once "db.php";
 
+// Escape the username before displaying it in the page.
 $username = htmlspecialchars($_SESSION["username"], ENT_QUOTES, "UTF-8");
+// Load the books used to build the home page bookshelf.
 $books = $conn->query("SELECT BookTitle, Author FROM Books ORDER BY BookTitle LIMIT 15")->fetch_all(MYSQLI_ASSOC);
 $featured = null;
 if ($books) {
+    // Feature Da Vinci Code when present, otherwise use the first book.
     $featuredIndex = 0;
     foreach ($books as $index => $book) {
         if (strcasecmp($book["BookTitle"], "Da Vinci Code") === 0) {
@@ -14,15 +18,19 @@ if ($books) {
         }
     }
     $featured = $books[$featuredIndex];
+    // Remove the featured book so it does not also appear as a spine.
     array_splice($books, $featuredIndex, 1);
 }
+// Divide the remaining books between the two sides of the shelf.
 $leftBooks = array_slice($books, 0, (int) floor(count($books) / 2));
 $rightBooks = array_slice($books, count($leftBooks));
 
+// Build a catalogue link that searches for this book title.
 function bookLink($book) {
     return "search.php?" . http_build_query(["title" => $book["BookTitle"]]);
 }
 
+// Display each book as a clickable spine with its title and author.
 function renderSpines($books) {
     foreach ($books as $book) {
         $title = htmlspecialchars($book["BookTitle"], ENT_QUOTES, "UTF-8");

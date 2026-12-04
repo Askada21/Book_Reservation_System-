@@ -1,17 +1,18 @@
 <?php
 
+// Require login and load the database connection.
 require_once __DIR__ . "/auth.php";
 require_once __DIR__ . "/db.php";
 
-// Generate a security token
+// Create a session token to check cancellation form submissions.
 if (!isset($_SESSION["csrf_token"])) {
     $_SESSION["csrf_token"] = bin2hex(random_bytes(32));
 }
 
-// Retrieve the current username
+// Use the logged-in username to find this reader’s reservations.
 $username = $_SESSION["username"];
 
-// Retrieve the user's reservations
+// Join reservation, book and category details for this reader only.
 $sql = "select Books.ISBN,
                Books.BookTitle,
                Books.Author,
@@ -34,6 +35,7 @@ $stmt->execute();
 $reservations = $stmt->get_result();
 $stmt->close();
 
+// Escape book and user details before displaying them as HTML.
 function reservationEscape($value) {
     return htmlspecialchars((string) $value, ENT_QUOTES, "UTF-8");
 }

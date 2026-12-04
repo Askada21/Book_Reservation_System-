@@ -1,28 +1,30 @@
 <?php
 
+// Load the login check, database and category icon helper.
 require_once __DIR__ . "/auth.php";
 require_once __DIR__ . "/db.php";
 require_once __DIR__ . "/category_icons.php";
 
-// Generate a security token
+// Create a security code to protect the Reserve forms.
 if (!isset($_SESSION["csrf_token"])) {
     $_SESSION["csrf_token"] = bin2hex(random_bytes(32));
 }
 
-// Retrieve all categories from the database
+// Load category names for both the shortcuts and dropdown.
 $sql = "select * from Categories order by CategoryDescription";
 $categories = $conn->query($sql)->fetch_all(MYSQLI_ASSOC);
 
-// Retrieve search parameters
+// Read the title, author and category filters from the URL.
 $title = trim($_GET["title"] ?? "");
 $author = trim($_GET["author"] ?? "");
 $categoryID = $_GET["category"] ?? "";
 
-// Pagination settings
+// Show at most five books per page and start at page one.
 $booksPerPage = 5;
 $page = max(1, (int) ($_GET["page"] ?? 1));
 
-// Count matching books
+// Count books matching all filters so we can calculate the page count.
+// Percent signs allow the text to match any part of a title or author.
 $titleSearch = "%" . $title . "%";
 $authorSearch = "%" . $author . "%";
 
@@ -53,11 +55,12 @@ $countStmt->close();
 
 $totalPages = (int) ceil($totalBooks / $booksPerPage);
 
+// Keep the requested page within the available results.
 $page = min($page, max(1, $totalPages));
 
 $offset = ($page - 1) * $booksPerPage;
 
-// Search for books
+// Load this page of matching books, including their category names.
 $sql = "select Books.*, Categories.CategoryDescription
         from Books
         inner join Categories
@@ -84,10 +87,20 @@ $stmt->execute();
 
 $books = $stmt->get_result();
 
+// Escape database values and filters before displaying them as HTML.
+/**
+ * @param mixed $value
+ * @return string
+ */
 function catalogueEscape($value) {
     return htmlspecialchars((string) $value, ENT_QUOTES, "UTF-8");
 }
 
+// Build links that keep the selected search filters in the URL.
+/**
+ * @param array $parameters
+ * @return string
+ */
 function catalogueUrl($parameters) {
     return "search.php?" . http_build_query($parameters);
 }

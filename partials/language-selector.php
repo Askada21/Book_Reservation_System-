@@ -1,3 +1,4 @@
+<!-- Shared language selector. English is currently the only available language. -->
 <div class="language-picker">
     <select name="language" aria-label="Language">
         <option value="en" lang="en" selected>English</option>

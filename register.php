@@ -1,11 +1,14 @@
 <?php
-// this code assumes that the Users table has the nine columns we created earlier
+// Connect to the database so a new reader account can be saved.
 require_once "db.php";
 
+// Store validation errors for display beside the form.
 $error = "";
 
+// Process registration only after the form is submitted.
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
+    // Read the form values and trim spaces from text fields.
     $username = trim($_POST["username"] ?? "");
     $password = $_POST["password"] ?? "";
     $confirm_password = $_POST["confirm_password"] ?? "";
@@ -17,6 +20,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $telephone = trim($_POST["telephone"] ?? "");
     $mobile = trim($_POST["mobile"] ?? "");
 
+    // Check required fields, password rules and the ten-digit mobile number.
     if (
         $username == "" ||
         $password == "" ||
@@ -39,6 +43,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
     else {
 
+        // Check whether someone already uses this username.
         $stmt = $conn->prepare(
             "select Username from Users where Username = ?"
         );
@@ -52,11 +57,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
         else {
 
+            // Hash the password before saving it in the database.
             $hashed_password = password_hash(
                 $password,
                 PASSWORD_DEFAULT
             );
 
+            // Use placeholders to save the reader details safely.
             $insert = $conn->prepare(
                 "insert into Users
                 (Username, Password, FirstName, Surname,
@@ -81,6 +88,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             if ($insert->execute()) {
                 $insert->close();
                 $stmt->close();
+                // Redirect to login and show the account-created message.
                 header("Location: login.php?registered=1", true, 303);
                 exit();
             }
