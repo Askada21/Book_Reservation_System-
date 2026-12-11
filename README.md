@@ -7,6 +7,12 @@
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![XAMPP](https://img.shields.io/badge/XAMPP-FB7A24?style=for-the-badge&logo=xampp&logoColor=white)
 
+## Video Demo
+
+[![Watch on YouTube](https://img.shields.io/badge/Watch_on_YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/kmpPbZprOmo)
+
+See the website in action, including book searches, reservations and reservation management.
+
 ## Project Overview
 
 A web-based Book Reservation System developed as part of my
